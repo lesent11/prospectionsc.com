@@ -36,14 +36,17 @@
 </div></header>
 <main id="contenu"><section class="page-hero"><div class="wrap"><nav aria-label="breadcrumb" style="margin-bottom:18px;font-size:.92rem;color:#9fb6cc"><a href="/es/" style="color:#ffd97a;text-decoration:none">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Contacto</span></nav>
 <h1 class="reveal in">Cuéntanos de tu mercado</h1><p class="reveal in">Cuéntanos qué vendes, a quién y qué has probado ya. Te responderemos con franqueza sobre si un piloto tiene sentido.</p></div></section><section class="block"><div class="wrap"><div class="contact-grid">
-<form class="contact reveal" id="contact-form" data-subject="Piloto de prospección — Prospection SC">
+<form class="contact reveal" id="contact-form" data-subject="Piloto de prospección — Prospection SC" data-sending="Enviando…" data-success="¡Gracias! Tu mensaje se envió correctamente. Te responderemos por correo muy pronto." data-error="El envío falló. Escríbenos directamente a contact@prospectionsc.com.">
+<input type="hidden" name="access_key" value="2a00e1c8-0d33-4f6d-9c9b-f7aaacfe9cbc">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <label for="f-name">Tu nombre</label><input id="f-name" name="name" autocomplete="name" required>
 <label for="f-company">Empresa</label><input id="f-company" name="company" autocomplete="organization">
 <label for="f-email">Tu correo</label><input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Teléfono (opcional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel">
 <label for="f-msg">¿Qué vendes y a quién?</label><textarea id="f-msg" name="message" required></textarea>
-<button class="btn" type="submit">Enviar por correo</button>
-<p class="form-note">El formulario abre tu aplicación de correo con el mensaje prellenado. Ningún dato se guarda en este sitio.</p></form>
+<button class="btn" type="submit">Enviar</button>
+<p class="form-note">Envío directo desde esta página. Te responderemos por correo. Ningún dato se guarda en este sitio.</p>
+<p class="form-note" id="form-status" role="status" aria-live="polite" hidden></p></form>
 <aside class="direct reveal d1"><h3>O contáctanos directamente:</h3>
 <p><a href="mailto:contact@prospectionsc.com">contact@prospectionsc.com</a></p>
 <p><a href="tel:+15147750807">514-775-0807</a></p>

@@ -10,10 +10,31 @@
   var form=document.getElementById('contact-form');
   if(form){form.addEventListener('submit',function(ev){
     ev.preventDefault();
+    var btn=form.querySelector('button[type="submit"]');
+    var status=document.getElementById('form-status');
+    var label=btn?btn.textContent:'';
+    function setStatus(msg){if(status){status.textContent=msg;status.hidden=!msg;}}
+    function done(ok){
+      if(btn){btn.disabled=false;btn.style.opacity='';btn.textContent=label;}
+      if(ok){setStatus(form.getAttribute('data-success')||'');form.reset();}
+      else{setStatus(form.getAttribute('data-error')||'contact@prospectionsc.com');}
+    }
+    if(btn){btn.disabled=true;btn.style.opacity='.65';btn.textContent=form.getAttribute('data-sending')||label;}
+    setStatus('');
     var d=new FormData(form);
-    var subject=encodeURIComponent(form.getAttribute('data-subject')||'Prospection SC');
-    var lines=[];
-    ['name','company','email','phone','message'].forEach(function(k){var v=(d.get(k)||'').toString().trim();if(v){lines.push(k+': '+v);}});
-    window.location.href='mailto:contact@prospectionsc.com?subject='+subject+'&body='+encodeURIComponent(lines.join('\n\n'));
+    var payload={
+      access_key:(d.get('access_key')||'').toString(),
+      subject:form.getAttribute('data-subject')||'Prospection SC',
+      from_name:'Prospection SC',
+      botcheck:d.get('botcheck')?true:false
+    };
+    ['name','company','email','phone','message'].forEach(function(k){payload[k]=(d.get(k)||'').toString().trim();});
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json();}).then(function(data){
+      done(!!(data&&data.success));
+    }).catch(function(){done(false);});
   });}
 })();
